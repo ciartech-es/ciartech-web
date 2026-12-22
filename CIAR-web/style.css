@@ -1,0 +1,36 @@
+@font-face {font-family:"DM Sans";src:url("fonts/dm-sans/DMSans_400Regular.ttf") format("truetype");font-weight:400;font-display:swap;}
+@font-face {font-family:"DM Sans";src:url("fonts/dm-sans/DMSans_700Bold.ttf") format("truetype");font-weight:700;font-display:swap;}
+@font-face {font-family:"DM Mono";src:url("fonts/dm-mono/DMMono_400Regular.ttf") format("truetype");font-weight:400;font-display:swap;}
+:root {
+  --ciar-tinto: #45162B;
+  --ciar-lino: #F8F3E8;
+  --ciar-senal: #FF5536;
+  --ciar-brote: #C8DC8A;
+  --ciar-parra: #202F27;
+  --ciar-body: "DM Sans", Arial, sans-serif;
+  --ciar-data: "DM Mono", monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;position:relative;background:var(--ciar-lino);color:var(--ciar-parra);font:1rem/1.5 var(--ciar-body);display:flex;flex-direction:column;justify-content:space-between;gap:6vh;padding:6vh 41vw 7vh 6vw}
+.rows{position:absolute;right:2vw;top:0;width:36vw;height:100%;pointer-events:none}
+header{display:flex;align-items:center;justify-content:space-between}
+img{width:clamp(110px,14vw,240px)}
+button,small{font:clamp(13px,1.1vw,20px) var(--ciar-data);letter-spacing:.06em;text-transform:uppercase}
+button{color:var(--ciar-tinto);cursor:pointer;background:none;border:none;padding:14px 0}
+html[lang=es] span:first-child,html[lang=gl] span:last-child{text-decoration:underline;text-underline-offset:6px}
+h1{font-size:min(7.5vw,13vh);line-height:1;letter-spacing:-.05em;color:var(--ciar-tinto);max-width:6.8em;margin:.22em 0 .32em}
+p{font-size:clamp(18px,1.52vw,28px);margin:0;max-width:51ch;text-wrap:pretty}
+footer{color:var(--ciar-tinto);font-size:clamp(16px,1.25vw,24px);font-weight:bold;text-wrap:balance}
+@media(max-aspect-ratio: 6/5){
+.rows{height:100%;width:32vw;right:1vw}
+body{padding-right:36vw}
+h1{font-size:9vw}
+}
+@media(max-width:740px){
+body{padding:5svh 7vw;gap:36px}
+header{width:54%}
+.rows{right:0;width:37vw;height:32vw}
+h1{font-size:13vw}
+p{font-size:18px}
+}
+@media(max-width:740px){header{width:60%;gap:16px}img{width:clamp(88px,26vw,135px)}.rows{width:36vw;height:34vw}button{white-space:nowrap}main{margin-top:max(0px,calc(34vw - 5svh - 82px))}}
